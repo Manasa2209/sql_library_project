@@ -208,5 +208,80 @@ Where rs.return_id is null
 ```
 ## 4)SQL Queries ##
 
+**TASK 11: Identify Members with Overdue Books**
+--Write a query to identify members who have overdue books (assume a 30-day return period).
+--Display the member's_id, member's name, book title, issue date, and days overdue.
 
+```sql
+SELECT 
+ist.issued_member_id, m.member_name, 
+bk.book_title, ist.issued_date, rs.return_date,
+'2024-08-24'::date - ist.issued_date AS over_dues_days
+FROM issued_status ist 
+JOIN 
+members m
+ ON m.member_id = ist.issued_member_id
+JOIN 
+books bk
+ ON bk.isbn = ist.issued_book_isbn
+LEFT JOIN 
+return_status rs
+ ON rs.issued_id = ist.issued_id
+WHERE 
+ rs.return_date IS NULL
+ AND '2024-08-24'::date - ist.issued_date> 30
+ORDER BY 1
+```
+
+**Task 12: Branch Performance Report**
+--Create a query that generates a performance report for each branch, showing the number of books issued, the number of books returned, and the total revenue generated from book rentals.
+
+```sql
+Select 
+bh.branch_id, 
+bh.manager_id,
+Count(ist.issued_id) as no_books_issued, 
+Count(rs.return_id) as no_books_returned,
+SUM(bk.rental_price) as total_revenue
+FROM issued_status ist
+left join employees ON employees.emp_id = ist.issued_emp_id
+left join branch bh 
+on bh.branch_id = employees.branch_id
+left join books bk
+on ist.issued_book_isbn = bk.isbn
+left join return_status rs
+on rs.issued_id = ist.issued_id 
+Group by 1, 2
+```
+
+**Task 13: CTAS: Create a Table of Active Members**
+--Use the CREATE TABLE AS (CTAS) statement to create a new table active_members containing members who have issued at least one book in the last 2 months.
+
+```sql
+CREATE TABLE active_members
+AS
+Select * FROM members
+where member_id in
+(
+Select 
+DISTINCT issued_member_id
+from issued_status
+where issued_date > '2024-04-10'
+) 
+```
+
+**Task 14: Find Employees with the Most Book Issues Processed**
+-- Write a query to find the top 3 employees who have processed the most book issues. Display the employee name, number of books processed, and their branch.
+
+```sql
+SELECT e.emp_name,b.* , COUNT(ist.issued_book_name) as total_books_issued
+FROM employees e
+JOIN issued_status ist
+on e.emp_id = ist.issued_emp_id
+JOIN branch b
+on e.branch_id = b.branch_id
+Group by 1,2 
+order by total_books_issued desc
+LIMIT 3 
+```
 
