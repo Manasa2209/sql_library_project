@@ -6,7 +6,7 @@ A SQL-based Library Management System that demonstrates database design, record 
 
 **Creating branch table**
 ### ERD ###
-??????????????
+<img width="4058" height="1652" alt="image" src="https://github.com/user-attachments/assets/5e3cb4ae-c788-488b-84e8-5810a9fb9959" />
 
 
 ### CODE: ###
