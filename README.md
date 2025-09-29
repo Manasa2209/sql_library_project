@@ -4,11 +4,10 @@ A SQL-based Library Management System that demonstrates database design, record 
 ## 1)Database Setup ##
 **Library Management System**
 
-**Creating branch table**
 ### ERD ###
 <img width="4058" height="1652" alt="image" src="https://github.com/user-attachments/assets/5e3cb4ae-c788-488b-84e8-5810a9fb9959" />
 
-
+**Here’s the code showcasing the database design: tables for branches, employees, members, books, issued status, and return status have been created, each with the necessary columns and relationships.**
 ### CODE: ###
 ```sql
 DROP TABLE If EXISTS branch;
@@ -107,7 +106,8 @@ FOREIGN KEY (issued_id )
 REFERENCES issued_status(issued_id);
 ```
 
-## 2)CRUD ##
+## 2)CRUD OPERATIONS ##
+Here we perform Create, Read, Update, and Delete operations on the data.
 
 **Task 1. Create a New Book Record -- "978-1-60129-456-2', 'To Kill a Mockingbird', 'Classic', 6.00, 'yes', 'Harper Lee', 'J.B. Lippincott & Co**
 
